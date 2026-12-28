@@ -51,17 +51,17 @@
 
   // Scattered facts fly into one list. Each has a place around the text, in shares of the area, and a row in the list.
   const mess = $("mess"), area = mess.querySelector(".mess-area"), panel = $("panel"), rows = [...panel.querySelectorAll("li")], bits = [...mess.querySelectorAll(".bit")];
-  const places = { wide: [[-0.36, -0.06, -7], [-0.15, 0.2, 5], [0.1, 0.02, -4], [0.29, 0.25, 8], [0.38, -0.2, -6]], tall: [[-0.22, -0.3, -7], [0.24, -0.16, 6], [-0.2, 0.08, -4], [0.25, 0.2, 7], [-0.16, 0.36, 5]] };
+  const places = { wide: [[-0.365, -0.12, -7], [-0.185, 0.2, 5], [0.02, -0.06, -4], [0.21, 0.2, 7], [0.375, -0.13, -6]], tall: [[-0.2, -0.32, -7], [0.24, -0.2, 6], [-0.23, 0.08, -4], [0.25, 0.22, 7], [-0.14, 0.42, 5]] };
   const flow = (x) => x * x * (3 - 2 * x);
   const gather = () => {
-    const box = mess.getBoundingClientRect(), p = still.matches ? 1 : Math.min(1, Math.max(0, -box.top / (box.height - innerHeight) * 1.12));
+    const box = mess.getBoundingClientRect(), p = still.matches ? 1 : Math.min(1, Math.max(0, (innerHeight * 0.12 - box.top) / (box.height - innerHeight)));
     const w = area.clientWidth, h = area.clientHeight, small = innerWidth < 960, spots = small ? places.tall : places.wide;
     bits.forEach((bit, i) => {
-      const k = flow(Math.min(1, Math.max(0, (p - 0.18 - i * 0.075) / 0.32))), [x, y, turn] = spots[i], row = rows[i].offsetTop + rows[i].offsetHeight / 2 - panel.offsetHeight / 2;
-      bit.style.transform = `translate(-50%,-50%) translate(${x * w * (1 - k)}px,${y * h * (1 - k) + row * k - Math.sin(k * Math.PI) * 60}px) rotate(${turn * (1 - k) + k * 6}deg) scale(${(small ? 0.72 : 1) * (1 - k * 0.8)})`;
+      const k = flow(Math.min(1, Math.max(0, (p - 0.24 - i * 0.065) / 0.3))), [x, y, turn] = spots[i], row = rows[i].offsetTop + rows[i].offsetHeight / 2 - panel.offsetHeight / 2;
+      bit.style.transform = `translate(-50%,-50%) translate(${x * w * (1 - k)}px,${y * h * (1 - k) + row * k - Math.sin(k * Math.PI) * 60}px) rotate(${turn * (1 - k) + k * 6}deg) scale(${(small ? 0.74 : Math.min(1.5, w / 1080, h / 330)) * (1 - k * 0.8)})`;
       bit.style.opacity = Math.min(1, (1 - k) * 5); rows[i].classList.toggle("on", k > 0.93);
     });
-    const open = Math.min(1, Math.max(0, (p - 0.3) / 0.16)); panel.style.opacity = open; panel.style.transform = `translate(-50%,-50%) scale(${0.86 + 0.14 * flow(open)})`;
+    const open = Math.min(1, Math.max(0, (p - 0.32) / 0.14)); panel.style.opacity = open; panel.style.transform = `translate(-50%,-50%) scale(${0.86 + 0.14 * flow(open)})`;
     mess.classList.toggle("tidy", p > 0.56);
   };
 
