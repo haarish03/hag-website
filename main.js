@@ -43,6 +43,55 @@
   });
   show(0);
 
+  // Four ways in, one record out. The state says what works today; keep it in step with "What works, and what is still coming".
+  const line = (cells, mark) => `<tr>${cells.map((c, i) => `<td>${mark?.includes(i) ? `<mark>${c}</mark>` : c}</td>`).join("")}</tr>`;
+  const order = [["Customer", "Sample Industries"], ["Their order number", "PO 4711"], ["Item", "A-20"], ["Quantity", "500"], ["Wanted by", "1 February"], ["Price each", "₹3,150"]];
+  const sources = [
+    { name: "Type it on screen", text: "A form that checks each entry", state: "Works today", c: "#ff7a18", icon: "M3 5h18v11H3zM8 20h8M12 16v4M7 9h6M7 12h9", title: "New sales order", fields: order,
+      raw: `<div class="r-form"><p>New order</p>${order.slice(0, 5).map(([k, v]) => `<label>${k}<span><mark>${v}</mark></span></label>`).join("")}</div>` },
+    { name: "Excel file", text: "Your .xlsx lists of orders, items and stock", state: "Planned", c: "#12c98a", icon: "M4 3h16v18H4zM4 9h16M4 15h16M10 3v18", title: "New sales order", fields: order,
+      raw: `<div class="r-sheet"><p>Sample Industries, January.xlsx</p><table>${line(["", "A", "B", "C", "D", "E"])}${line([1, "PO", "Item", "Qty", "Date", "Rate"])}${line([2, "4709", "B-11", "80", "20/1", "940"])}${line([3, "4711", "A-20", "500", "1/2", "3150"], [1, 2, 3, 4, 5])}${line([4, "4715", "C-07", "45", "9/2", "1200"])}${line([5, "", "", "", "", ""])}</table></div>` },
+    { name: "Tally", text: "Invoices go out, what customers owe comes back", state: "Coming next", c: "#2f7bff", icon: "M5 4h14v16H5zM8 8h8M8 12h3M13 12h3M8 16h3M13 16h3", title: "Customer credit", fields: [["Customer", "Sample Industries"], ["Owes today", "₹2,40,000"], ["Credit limit", "₹20,00,000"], ["This order", "₹15,75,000"], ["Within the limit", "Yes"]],
+      raw: `<div class="r-ledger"><p>Outstanding receivables</p><table>${line(["Party", "Amount"])}${line(["Kaveri Tools", "85,000"])}${line(["Sample Industries", "2,40,000"], [0, 1])}${line(["Nila Fabrics", "1,12,500"])}${line(["<b>Total</b>", "<b>4,37,500</b>"])}</table></div>` },
+    { name: "Scanned PO", text: "A PDF or photo of the customer’s purchase order", state: "Planned", c: "#ff2e93", icon: "M6 3h9l4 4v14H6zM3 12h18M9 8h4", title: "New sales order, please check", fields: order,
+      raw: `<div class="r-scan"><p><b>PURCHASE ORDER</b><mark>4711</mark></p><p>From: <mark>Sample Industries</mark></p><hr><p>Item <mark>A-20</mark> as per drawing</p><p>Qty <mark>500</mark> nos @ <mark>3,150</mark></p><p>Delivery on or before <mark>1 Feb</mark></p><em>Approved</em></div>` },
+  ];
+  const slot = $("sources"), wires = $("wires");
+  slot.innerHTML = sources.map((s, i) => `<button role="tab" id="src-${i}" aria-controls="record" style="--c:${s.c}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${s.icon}"/></svg><span><b>${s.name}</b>${s.text}</span><em class="${s.state === "Works today" ? "ok" : ""}">${s.state}</em></button>`).join("");
+  const keys = [...slot.children];
+  let chosen = 0, turning = 0, touched = false;
+  const feed = (i, focus) => {
+    const s = sources[i]; chosen = i;
+    keys.forEach((b, n) => { b.setAttribute("aria-selected", n === i); b.tabIndex = n === i ? 0 : -1; });
+    $("raw").innerHTML = `<div class="in" style="--c:${s.c}">${s.raw}</div>`;
+    wires.innerHTML = Array.from({ length: 5 }, (_, n) => { const d = `M0 ${90 + n * 60}C50 ${90 + n * 60} 70 ${120 + n * 45} 120 ${120 + n * 45}`; return `<path d="${d}" stroke="${s.c}"/><path class="run" d="${d}" stroke="${s.c}" style="animation-delay:${0.35 + n * 0.16}s"/>`; }).join("");
+    $("record").setAttribute("aria-labelledby", `src-${i}`);
+    $("record").innerHTML = `<div class="top"><img src="brand/hag-logo-on-light.svg" width="126" height="60" alt="HAG Solutions"><span class="state ${s.state === "Works today" ? "ok" : ""}">${s.state}</span></div><h3>${s.title}</h3><dl>${s.fields.map(([k, v], n) => `<div style="animation-delay:${0.7 + n * 0.16}s"><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>`;
+    if (focus) keys[i].focus();
+  };
+  keys.forEach((b, i) => {
+    b.onclick = () => { touched = true; feed(i); };
+    b.onkeydown = (e) => { const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); touched = true; feed((i + d + 4) % 4, true); } };
+  });
+  feed(0);
+  // Shows the next one by itself until somebody chooses
+  const parade = new IntersectionObserver(([e]) => { clearInterval(turning); if (e.isIntersecting && !still.matches) turning = setInterval(() => { if (!touched && !slot.matches(":focus-within") && !document.hidden) feed((chosen + 1) % 4); }, 5200); }, { threshold: 0.4 }); parade.observe(slot);
+
+  const chain = [["Order", "sets aside free stock", "confirm the order"], ["Plan", "works out what to buy and make, by date", "accept or change it"], ["Buy", "fills in the purchase order", "place it with the supplier"], ["Make", "lists materials and steps", "record good pieces and scrap"],
+    ["Inspect", "holds the lot back", "pass it or fail it"], ["Dispatch", "offers only released lots", "send the goods"], ["Cost", "adds up every entry", "see what the order earned"]];
+  $("chain").innerHTML = chain.map(([name, hag, you], i) => `<li style="--c:${shades[i]}"><b>${name}</b><p><span>HAG</span>${hag}</p><p><span>You</span>${you}</p></li>`).join("");
+
+  // The savings are worked out from what the visitor enters, and from nothing else
+  const sliders = ["orders", "times", "minutes", "rate"].map((k) => $(`c-${k}`)), whole = new Intl.NumberFormat("en-IN", { maximumFractionDigits: 0 });
+  const work = () => {
+    const [orders, times, minutes, rate] = sliders.map((s) => +s.value);
+    sliders.forEach((s, i) => { s.previousElementSibling.textContent = i === 3 ? `₹${whole.format(rate)}` : whole.format(+s.value); s.style.setProperty("--at", `${(s.value - s.min) / (s.max - s.min) * 100}%`); });
+    const now = orders * times * minutes / 60, hag = orders * minutes / 60, show = (h) => h < 10 ? h.toLocaleString("en-IN", { maximumFractionDigits: 1 }) : whole.format(h);
+    $("r-hours").textContent = show(now - hag); $("r-money").textContent = `₹${whole.format((now - hag) * rate * 12)}`;
+    $("t-now").textContent = `${show(now)} h`; $("t-hag").textContent = `${show(hag)} h`; $("b-now").style.width = "100%"; $("b-hag").style.width = `${100 / times}%`;
+  };
+  $("calc").oninput = work; $("calc").onsubmit = (e) => e.preventDefault(); work();
+
   // The strands inside the factory drawing
   $("threads").innerHTML = Array.from({ length: 17 }, (_, i) => {
     const k = i - 8, y = 360 + k * 9, wild = Math.sin(i * 2.4) * 44;
@@ -82,8 +131,9 @@
     if (!e.isIntersecting) return;
     near.disconnect();
     try {
-      const [{ build }] = await Promise.all([import("./factory.js"), document.fonts.load("600 60px Archivo")]);
-      plant = build({ canvas: $("plant"), stage, still, onStep }); plant.go(progress); stage.classList.add("ready");
+      const logo = new Image(); logo.src = "brand/hag-logo-on-light.svg";
+      const [{ build }] = await Promise.all([import("./factory.js"), document.fonts.load("600 60px Archivo"), logo.decode()]);
+      plant = build({ canvas: $("plant"), stage, still, onStep, logo }); plant.go(progress); stage.classList.add("ready");
     } catch (error) { console.warn("The 3D factory is off:", error); stage.classList.add("flat"); }
   }, { rootMargin: "120% 0px" }); near.observe($("factory"));
 

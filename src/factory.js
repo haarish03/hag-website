@@ -15,7 +15,7 @@ const BELT = { from: 24, to: 69 }, ASSEMBLE = 34, TEST = 44, GATE = 57, PACK = 6
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const smooth = (a, b, x) => { x = clamp((x - a) / (b - a)); return x * x * (3 - 2 * x); };
 
-export function build({ canvas, stage, still, onStep }) {
+export function build({ canvas, stage, still, onStep, logo }) {
   const renderer = new WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: "low-power" });
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = PCFShadowMap;
@@ -94,10 +94,10 @@ export function build({ canvas, stage, still, onStep }) {
   box(9.4, 6.4, 0.4, C.ink, [0, 4.6, -3.4]);
   box(0.5, 1.4, 0.5, C.steel, [-3, 0.9, -3.4]); box(0.5, 1.4, 0.5, C.steel, [3, 0.9, -3.4]);
   const screen = new Mesh(new PlaneGeometry(8.9, 5.9), new MeshBasicMaterial({ map: picture(1068, 708, (g, w, h) => {
-    round(g, 0, 0, w, h, 0, "#fff"); round(g, 0, 0, w, 130, 0, C.orange);
-    g.fillStyle = "#fff"; g.font = "600 58px Archivo, sans-serif"; g.textBaseline = "middle"; g.fillText("New sales order", 48, 68);
-    g.fillStyle = C.ink; g.font = "600 128px Archivo, sans-serif"; g.fillText("500 items", 44, 262);
-    g.font = "500 46px 'Hanken Grotesk', sans-serif"; g.fillStyle = "#4a586e"; g.fillText("Due on 1 February", 48, 372);
+    round(g, 0, 0, w, h, 0, "#fff"); g.drawImage(logo, 48, 36, 324, 324 * logo.height / logo.width);
+    round(g, 560, 58, 460, 104, 52, C.orange); g.fillStyle = C.ink; g.font = "600 46px Archivo, sans-serif"; g.textBaseline = "middle"; g.textAlign = "center"; g.fillText("New sales order", 790, 112); g.textAlign = "left";
+    g.font = "600 112px Archivo, sans-serif"; g.fillText("500 items", 44, 290);
+    g.font = "500 46px 'Hanken Grotesk', sans-serif"; g.fillStyle = "#4a586e"; g.fillText("Due on 1 February", 48, 386);
     round(g, 48, 446, 972, 6, 3, "#e3e9f3"); g.fillStyle = "#4a586e"; g.fillText("Order value", 48, 540); g.fillStyle = C.ink; g.font = "600 74px Archivo, sans-serif"; g.textAlign = "right"; g.fillText("₹15,75,000", 1020, 540);
     ["#ff7a18", "#ff2e93", "#7b3dff", "#2f7bff", "#12c98a"].forEach((c, i) => round(g, 48 + i * 196, 630, 188, 18, 9, c));
   }) }));
@@ -181,7 +181,7 @@ export function build({ canvas, stage, still, onStep }) {
   const wheels = [-4, -2.7, 3, 7].flatMap((x) => [-1.35, 1.35].map((z) => { const w = tube(0.72, 0.5, C.ink, [x, 0.75, z], truck); w.rotation.x = Math.PI / 2; const hub = tube(0.3, 0.54, C.white, [0, 0, 0], w); hub.castShadow = false; return w; }));
   const LOAD = 30, load = new InstancedMesh(new BoxGeometry(1.5, 1.05, 1.25), paint(C.white), LOAD); load.castShadow = load.receiveShadow = true; load.frustumCulled = false; scene.add(load);
   for (let i = 0; i < LOAD; i++) load.setColorAt(i, greens[(i * 5) % 3]);
-  label("500 dispatched", C.blue, 75, 7.4, -10.2); person(79.6, 1.4, C.orange, -2.2); person(72, 3.6, C.green, 2.6);
+  label("500 dispatched", C.blue, 75, 7.4, -10.2); person(80.4, 1, C.orange, -2.2); person(69.6, 0.2, C.green, 2.6);
 
   // 6 What it earned. Heights are true to the figures.
   slab(16, 12, C.white, 96, 0);
@@ -190,6 +190,12 @@ export function build({ canvas, stage, still, onStep }) {
   const sold = column(92.6, 0, 1575000, C.blue), cost = [column(98.6, 0, 934000, C.orange), column(98.6, 934000, 42600, C.amber)], margin = column(98.6, 976600, 598400, C.green);
   const earned = [label("Sold ₹15,75,000", C.blue, 92.2, 11.6, 0, 1.15), label("Cost ₹9,76,600", C.orange, 100.4, 3.8, 1.9, 1.15), label("Margin ₹5,98,400", "#0a8f63", 99.8, 11.6, 0, 1.15)];
   const coins = Array.from({ length: 12 }, (_, i) => { const g = group(98.6, 0, 0); const c = tube(0.52, 0.16, C.amber, [0, 0, 0], g, { metalness: 0.35, roughness: 0.3 }); c.rotation.x = Math.PI / 2; return { g, k: i / 12 }; });
+
+  // The company name on the floor of the dispatch yard and of the order desk
+  for (const [x, z, w] of [[75, 3.7, 8], [-2.6, 4.7, 4.4]]) {
+    const sign = new Mesh(new PlaneGeometry(w, w * logo.height / logo.width), new MeshBasicMaterial({ map: picture(964, Math.round(964 * logo.height / logo.width), (g, a, b) => g.drawImage(logo, 0, 0, a, b)), transparent: true }));
+    sign.rotation.x = -Math.PI / 2; sign.position.set(x, 0.53, z); scene.add(sign);
+  }
 
   // Movement
   const at = new Object3D(), shade = new Color(), skies = STOPS.map((s) => new Color(s.sky)), sky = new Color();

@@ -23,6 +23,8 @@
   <nav id="menu" aria-label="Main">
     <a href="#order">Follow an order</a>
     <a href="#product">Product</a>
+    <a href="#intake">Your files</a>
+    <a href="#savings">Savings</a>
     <a href="#modules">Modules</a>
     <a href="#data">Your data</a>
     <a href="#progress">Progress</a>
@@ -52,7 +54,7 @@
       <h2 id="mess-b">HAG puts them in one place.</h2>
     </div>
     <div class="mess-area" aria-hidden="true">
-      <div class="panel" id="panel"><p><b>What needs attention</b><span>Sample data</span></p><ul>
+      <div class="panel" id="panel"><p><img src="brand/hag-logo-on-light.svg" width="92" height="44" alt=""><b>What needs attention</b><span>Sample data</span></p><ul>
         <li style="--c:#12c98a"><i></i>Mechanical seals<b>120 missing</b></li>
         <li style="--c:#ff2e93"><i></i>Failed lot<b>25 items blocked</b></li>
         <li style="--c:#2f7bff"><i></i>Promised to the customer<b>7 January</b></li>
@@ -107,6 +109,40 @@
     <img id="shot" src="images/overview.webp" width="1440" height="900" alt="">
   </div>
   <p class="caption" id="caption" aria-live="polite"></p>
+</section>
+
+<section class="intake" id="intake">
+  <div class="wide-head">
+    <h2>Bring your data as it is. Enter it once.</h2>
+    <p>Orders reach factories in every form. Here is how each one becomes the same clean record in HAG. The labels say what works today and what is still coming.</p>
+  </div>
+  <div class="feed">
+    <div class="sources" role="tablist" aria-label="Ways to bring data in" aria-orientation="vertical" id="sources"></div>
+    <div class="raw" id="raw" aria-hidden="true"></div>
+    <svg class="wires" id="wires" viewBox="0 0 120 420" preserveAspectRatio="none" aria-hidden="true"></svg>
+    <div class="record" id="record" role="tabpanel" aria-live="polite"></div>
+  </div>
+  <h3 class="chain-head">Then the work runs in order, and nobody types the order again</h3>
+  <ol class="chain" id="chain"></ol>
+</section>
+
+<section class="save" id="savings">
+  <div class="save-copy">
+    <h2>What does writing it again cost you?</h2>
+    <p>In many factories one order is copied into a stock sheet, a plan, a purchase order, a job card, a delivery note and a cost sheet. Put in your own numbers.</p>
+    <form id="calc">
+      <label for="c-orders">Orders in a month <output for="c-orders"></output><input id="c-orders" type="range" min="5" max="500" step="5" value="60"></label>
+      <label for="c-times">Times each order is written down <output for="c-times"></output><input id="c-times" type="range" min="2" max="12" value="6"></label>
+      <label for="c-minutes">Minutes each time <output for="c-minutes"></output><input id="c-minutes" type="range" min="2" max="40" value="10"></label>
+      <label for="c-rate">Cost of one hour of office work <output for="c-rate"></output><input id="c-rate" type="range" min="50" max="1500" step="10" value="200"></label>
+    </form>
+  </div>
+  <div class="result" aria-live="polite">
+    <p class="big"><b id="r-hours"></b><span>hours you could save in a month</span></p>
+    <p class="big"><b id="r-money"></b><span>you could save in a year</span></p>
+    <div class="bars"><p><span>Now</span><i id="b-now"></i><b id="t-now"></b></p><p><span>With HAG</span><i id="b-hag"></i><b id="t-hag"></b></p></div>
+    <p class="small">An estimate from your numbers, if each order is typed once in HAG. It leaves out the time to check and confirm each step, and savings from fewer late orders. No customer has measured this yet.</p>
+  </div>
 </section>
 
 <section class="modules light" id="modules">
@@ -164,7 +200,7 @@
     <div><h3>Coming next</h3><ul>
       <li>Invoices with GST</li><li>A link to Tally for accounts</li><li>Purchase requests and approvals</li><li>Stock transfers and serial numbers</li><li>Product variants</li></ul></div>
     <div><h3>Planned</h3><ul>
-      <li>Shop-floor app with barcode scanning</li><li>Machine maintenance</li><li>Optimised scheduling and what-if plans</li><li>Links to Odoo, ERPNext and SAP</li><li>An AI assistant that suggests while people decide</li></ul></div>
+      <li>Import from Excel files</li><li>Reading scanned purchase orders</li><li>Shop-floor app with barcode scanning</li><li>Machine maintenance</li><li>Optimised scheduling and what-if plans</li><li>Links to Odoo, ERPNext and SAP</li><li>An AI assistant that suggests while people decide</li></ul></div>
   </div>
 </section>
 
@@ -197,7 +233,7 @@
 <footer>
   <div class="foot">
     <p>HAG Solutions makes HAG Manufacturing OS, which connects the whole factory from order to dispatch.</p>
-    <nav aria-label="Footer"><a href="#order">Follow an order</a><a href="#product">Product</a><a href="#modules">Modules</a><a href="#data">Your data</a><a href="#progress">Progress</a><a href="#questions">Questions</a></nav>
+    <nav aria-label="Footer"><a href="#order">Follow an order</a><a href="#product">Product</a><a href="#intake">Your files</a><a href="#savings">Savings</a><a href="#modules">Modules</a><a href="#data">Your data</a><a href="#progress">Progress</a><a href="#questions">Questions</a></nav>
   </div>
   <svg class="giant" viewBox="12 8 241 80" aria-hidden="true"><use href="#logo"/></svg>
   <p class="legal">© 2026 HAG Solutions. HAG Manufacturing OS is in development.</p>
