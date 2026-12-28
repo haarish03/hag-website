@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HAG Manufacturing OS: see every order move through your factory</title>
+<meta name="description" content="HAG connects sales, planning, purchasing, production, quality, dispatch and cost in one system that runs on your own server.">
+<meta name="theme-color" content="#0a1220">
+<meta property="og:title" content="HAG Manufacturing OS">
+<meta property="og:description" content="See every order move through your factory, from the first line of the order to the margin it made.">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <a class="logo" href="#top" aria-label="HAG, back to top">
+    <svg viewBox="12 8 241 80" aria-hidden="true"><defs><linearGradient id="hag" gradientUnits="userSpaceOnUse" x1="14" y1="88" x2="82" y2="8"><stop stop-color="#ff5a1f"/><stop offset=".42" stop-color="#ffb27d"/><stop offset=".62" stop-color="#8fe3c6"/><stop offset="1" stop-color="#19c08d"/></linearGradient></defs><g id="logo"><path fill="#ffffff" d="M12 8h19v24.500a24 24 0 0 0-19 12zM84 88H65V63.500a24 24 0 0 0 19-12z"/><path fill="none" stroke="url(#hag)" stroke-width="19" d="M21.500 88V62a14 14 0 0 1 14-14h25a14 14 0 0 0 14-14V8"/><g fill="none" stroke="#ffffff" stroke-width="19"><path d="M107.500 88V41.500a24 24 0 0 1 24-24h5a24 24 0 0 1 24 24V88M107.500 60h53"/><path d="M243.500 17.500h-29.500a24 24 0 0 0-24 24v13a24 24 0 0 0 24 24h29.500V48.500H219"/></g></g></svg>
+  </a>
+  <nav id="menu" aria-label="Main">
+    <a href="#order">Follow an order</a>
+    <a href="#product">Product</a>
+    <a href="#modules">Modules</a>
+    <a href="#data">Your data</a>
+    <a href="#progress">Progress</a>
+  </nav>
+  <a class="btn btn-light" href="#demo">Ask for a demo</a>
+  <button class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i></button>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <canvas id="flow" aria-hidden="true"></canvas>
+  <div class="stations" id="stations" aria-hidden="true"></div>
+  <div class="hero-copy">
+    <h1>See every order move through your factory.</h1>
+    <p>HAG connects sales, planning, purchasing, production, quality and dispatch. When one part is missing, you see which orders will be late, and why.</p>
+    <div class="actions">
+      <a class="btn btn-light" href="#demo">Ask for a demo</a>
+      <a class="btn btn-line" href="#order">Follow an order</a>
+    </div>
+  </div>
+</section>
+
+<section class="say light">
+  <p id="say">Orders rarely run late because of one slow machine. They run late because the missing seal was in a spreadsheet, the failed lot was in a notebook, and the promise to the customer was in someone’s phone.</p>
+</section>
+
+<section class="order dark" id="order">
+  <div class="order-head">
+    <h2>One order. 500 pumps.<br>Nothing out of sight.</h2>
+    <p>Each dot is one pump. Scroll to take them from the customer’s order to the money they earned.</p>
+  </div>
+  <div class="order-grid">
+    <div class="stage"><canvas id="dots" role="img" aria-label="500 dots, one for each pump, regrouping at each step of the order"></canvas></div>
+    <ol class="steps" id="steps">
+      <li><h3>The order arrives</h3><p>A water company orders 500 dewatering pumps. Confirm the order, and HAG checks at once what is already on the shelf.</p></li>
+      <li><h3>Stock is set aside</h3><p>120 finished pumps are in stock. They are reserved for this customer, so nobody can promise them twice. 380 are still to be made.</p></li>
+      <li><h3>The shortfall becomes work</h3><p>The plan works out materials, machine time and a delivery date for the 380. One click turns the proposal into a production order, and the shop assembles and pressure-tests them.</p></li>
+      <li><h3>Quality opens the gate</h3><p>New pumps stay locked until someone passes the final inspection. If a lot fails, it stays blocked and cannot be sent.</p></li>
+      <li><h3>All 500 go out</h3><p>Dispatch takes both lots, the 120 from stock and the 380 just made. Every movement is recorded with who did it and when.</p></li>
+      <li><h3>You know what it earned</h3><p>Sold for ₹15,75,000. Material, labour and machine time came to ₹9,76,600. That leaves ₹5,98,400, a margin of 38%, and every rupee of cost opens to the entry behind it.</p></li>
+    </ol>
+  </div>
+  <p class="note">The company and its figures are invented. They come from the sample data in HAG’s own demo. The margin is before overheads.</p>
+</section>
+
+<div class="marquee" aria-hidden="true"><div><span>Order</span><span>Plan</span><span>Buy</span><span>Make</span><span>Inspect</span><span>Dispatch</span><span>Order</span><span>Plan</span><span>Buy</span><span>Make</span><span>Inspect</span><span>Dispatch</span></div></div>
+
+<section class="product light" id="product">
+  <div class="wide-head">
+    <h2>Start the day with what needs you.</h2>
+    <p>These are screens from HAG as it runs today, showing its sample factory.</p>
+  </div>
+  <div class="tabs" role="tablist" aria-label="Product screens" id="tabs">
+    <button role="tab" id="tab-0" aria-controls="screen" aria-selected="true">Overview</button>
+    <button role="tab" id="tab-1" aria-controls="screen" aria-selected="false" tabindex="-1">Delivery outlook</button>
+    <button role="tab" id="tab-2" aria-controls="screen" aria-selected="false" tabindex="-1">Schedule</button>
+    <button role="tab" id="tab-3" aria-controls="screen" aria-selected="false" tabindex="-1">Profitability</button>
+  </div>
+  <div class="window" id="screen" role="tabpanel" aria-labelledby="tab-0">
+    <img id="shot" src="images/overview.webp" width="1440" height="900" alt="">
+  </div>
+  <p class="caption" id="caption" aria-live="polite"></p>
+</section>
+
+<section class="modules light" id="modules">
+  <div class="wide-head">
+    <h2>Take the parts you need. They already know each other.</h2>
+    <p>Seven modules share one set of records. Turn on another one when you are ready, without a new installation.</p>
+  </div>
+  <ul class="rows" id="rows"></ul>
+</section>
+
+<section class="data dark" id="data">
+  <div class="data-copy">
+    <h2>Your factory’s data stays in your factory.</h2>
+    <p>HAG installs on your own server and works with the internet unplugged. We cannot open your orders, prices or customer list.</p>
+    <dl>
+      <div><dt>Works offline</dt><dd>Installing, licensing and upgrading all work without a connection.</dd></div>
+      <div><dt>Backups that are tested</dt><dd>Each backup is restored into a temporary database to prove that it works.</dd></div>
+      <div><dt>Upgrades that undo themselves</dt><dd>If any step fails, HAG goes back to the version and data you had before.</dd></div>
+      <div><dt>A second step at sign-in</dt><dd>Use an authenticator app or a passkey. You decide who must have one.</dd></div>
+      <div><dt>A record of every change</dt><dd>The audit log can be searched and exported, and entries cannot be edited.</dd></div>
+    </dl>
+  </div>
+  <div class="site-art">
+  <svg viewBox="0 0 560 560" role="img" aria-label="Your factory with the HAG server inside it. The only line to the outside is a status message that stays off until you turn it on.">
+    <defs>
+      <linearGradient id="g1" x1="0" x2="1"><stop stop-color="#ff6a2b"/><stop offset=".5" stop-color="#ffe0c2"/><stop offset="1" stop-color="#2fd0a0"/></linearGradient>
+      <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#22344f"/><stop offset="1" stop-color="#131f34"/></linearGradient>
+    </defs>
+    <path d="M20 500V210l110-74v74l110-74v74l110-74v364z" fill="#101b2e"/>
+    <path d="M350 136v364h70V250z" fill="#0c1525"/>
+    <path d="M20 210l110-74v74l110-74v74l110-74" fill="none" stroke="#3a5075" stroke-width="2"/>
+    <path d="M20 500h400" stroke="#3a5075" stroke-width="2"/>
+    <g id="threads" fill="none" stroke="url(#g1)" stroke-width="1.4"></g>
+    <rect x="128" y="268" width="132" height="184" rx="10" fill="url(#g2)" stroke="#4a628c"/>
+    <g fill="#0b1424"><rect x="142" y="284" width="104" height="34" rx="4"/><rect x="142" y="326" width="104" height="34" rx="4"/><rect x="142" y="368" width="104" height="34" rx="4"/></g>
+    <g fill="#2fd0a0"><circle cx="156" cy="301" r="4"/><circle cx="156" cy="343" r="4"/><circle cx="156" cy="385" r="4"/></g>
+    <g stroke="#3a5075" stroke-width="3"><path d="M176 301h56M176 343h56M176 385h56"/></g>
+    <g transform="translate(178 408) scale(.36)"><path fill="#ffffff" d="M12 8h19v24.500a24 24 0 0 0-19 12zM84 88H65V63.500a24 24 0 0 0 19-12z"/><path fill="none" stroke="url(#hag)" stroke-width="19" d="M21.500 88V62a14 14 0 0 1 14-14h25a14 14 0 0 0 14-14V8"/></g>
+    <path d="M420 390h84" stroke="#8d9cb6" stroke-width="2" stroke-dasharray="3 8" stroke-linecap="round"/>
+    <circle cx="524" cy="390" r="18" fill="none" stroke="#8d9cb6" stroke-width="2"/>
+    <text x="544" y="436" text-anchor="end">Status message to HAG:</text><text x="544" y="458" text-anchor="end">off until you turn it on</text>
+    <text x="20" y="532">Your factory, your server</text>
+  </svg>
+  </div>
+</section>
+
+<section class="progress light" id="progress">
+  <div class="wide-head">
+    <h2>What works, and what is still coming.</h2>
+    <p>HAG is in development. We would rather show you the list than let you find out later.</p>
+  </div>
+  <div class="cols">
+    <div class="now"><h3>Works today</h3><ul>
+      <li>Customers and sales orders</li><li>Parts lists and production steps on several levels</li><li>Material planning, workload and schedule</li><li>Purchase orders and receipts</li><li>Lots, reservations and stock movements</li><li>Production orders, scrap and output</li><li>Final inspection and dispatch</li><li>Actual cost and margin per order</li></ul></div>
+    <div><h3>Coming next</h3><ul>
+      <li>Price lists and discounts</li><li>Quotations that become orders</li><li>Customer credit limits</li><li>Purchase requests and approvals</li><li>Stock transfers and serial numbers</li><li>Invoices and payments</li></ul></div>
+    <div><h3>Planned</h3><ul>
+      <li>Shop-floor app with barcode scanning</li><li>Machine maintenance</li><li>Optimised scheduling and what-if plans</li><li>Links to Tally, Odoo, ERPNext and SAP</li><li>An AI assistant that suggests while people decide</li></ul></div>
+  </div>
+</section>
+
+<section class="faq light" id="questions">
+  <h2>Questions factories ask first</h2>
+  <div>
+    <details open><summary>Can we use HAG in our factory now?</summary><p>You can see it working in a demo. It is not on general sale yet, and we will tell you plainly whether what exists today covers your process.</p></details>
+    <details><summary>Does it need the internet?</summary><p>No. HAG runs on a server in your building. People use it in a browser over your own network.</p></details>
+    <details><summary>Can HAG, the company, see our data?</summary><p>No. If you agree, your installation can send a short status message with things like its version and license. It is off by default, and you see the full message before anything is sent.</p></details>
+    <details><summary>Does it replace our accounting software?</summary><p>No, keep it. HAG does not have invoices, payments or GST yet.</p></details>
+    <details><summary>Where is the AI?</summary><p>It is planned, and it is not in the product today. When it arrives it will make suggestions and your people will approve them. Everything else will keep working with AI switched off.</p></details>
+    <details><summary>Must we take every module?</summary><p>No. You can start with sales, stock, purchasing and production, then add planning or quality later.</p></details>
+  </div>
+</section>
+
+<section class="demo" id="demo">
+  <div>
+    <h2>Bring us one late order.</h2>
+    <p>Tell us what you make and where orders get stuck. We will show you how that order would run in HAG.</p>
+  </div>
+  <form id="form" novalidate>
+    <label for="f-name">Your name<input id="f-name" name="name" autocomplete="name" required></label>
+    <label for="f-company">Company<input id="f-company" name="company" autocomplete="organization" required></label>
+    <label for="f-make" class="full">What do you make, and where do orders get stuck?<textarea id="f-make" name="make" rows="4" required></textarea></label>
+    <div class="full send"><button class="btn btn-dark" type="submit" id="send">Write the email</button><p id="status" role="status"></p></div>
+  </form>
+</section>
+</main>
+
+<footer>
+  <div class="foot">
+    <p>HAG Manufacturing OS connects the whole factory, from order to dispatch.</p>
+    <nav aria-label="Footer"><a href="#order">Follow an order</a><a href="#product">Product</a><a href="#modules">Modules</a><a href="#data">Your data</a><a href="#progress">Progress</a><a href="#questions">Questions</a></nav>
+  </div>
+  <svg class="giant" viewBox="12 8 241 80" aria-hidden="true"><use href="#logo"/></svg>
+  <p class="legal">© 2026 HAG. HAG Manufacturing OS is in development.</p>
+</footer>
+<script src="config.js"></script>
+<script src="flow.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
