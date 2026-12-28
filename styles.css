@@ -20,9 +20,9 @@ a{color:inherit}img,svg,canvas{display:block;max-width:100%}
 .btn-line{border-color:#ffffff66;color:#fff}.btn-line:hover{border-color:#fff;background:#ffffff1a}
 .btn-dark{background:var(--ink);color:#fff}.btn-dark:hover{background:#22344f}
 
-.nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:28px;padding:14px var(--gut);color:#fff;transition:background .3s}
+.nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:28px;padding:11px var(--gut);color:#fff;transition:background .3s}
 .nav.solid{background:#0a1220f2}
-.logo{display:grid;place-items:center;min-height:44px}.logo svg{height:32px;width:auto}
+.logo{display:grid;place-items:center;min-height:44px}.logo svg{height:46px;width:auto}
 .nav nav{display:flex;gap:4px;margin-inline:auto}
 .nav nav a{white-space:nowrap;padding:11px clamp(8px,1vw,14px);border-radius:99px;text-decoration:none;font-size:15.5px;font-weight:500}.nav nav a:hover{background:#ffffff1f}
 .nav .btn{min-height:44px;padding:0 20px;font-size:15.5px}
@@ -128,7 +128,7 @@ footer{background:var(--deep);color:#fff;padding:clamp(60px,7vw,100px) var(--gut
   .cols{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:600px){
-  .nav .logo svg{height:28px}.nav .btn{padding:0 15px}
+  .nav .logo svg{height:42px}.nav .btn{padding:0 15px}
   .stations span{padding:0}.stations span b{display:none}.stations i{width:38px;height:38px}
   .rows li,.data dl div,form{grid-template-columns:minmax(0,1fr)}.foot nav{grid-template-columns:repeat(2,auto)}
   .window{border-radius:14px}.window img{aspect-ratio:4/3}

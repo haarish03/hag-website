@@ -1,6 +1,6 @@
 # HAG website
 
-The public website of HAG Next Solutions and its product, HAG Manufacturing OS. Plain HTML, CSS and JavaScript. Nothing has to be installed or built to show or publish it. Only a change to the 3D factory needs one command, below.
+The public website of HAG Solutions and its product, HAG Manufacturing OS. Plain HTML, CSS and JavaScript. Nothing has to be installed or built to show or publish it. Only a change to the 3D factory needs one command, below.
 
 ## See it on this computer
 
