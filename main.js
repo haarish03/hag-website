@@ -49,10 +49,21 @@
     return `<path opacity="${(0.45 + 0.5 * Math.abs(Math.sin(i * 1.7))).toFixed(2)}" d="M20 ${420 + wild + k * 3}C70 ${420 - wild} 90 ${y} 135 ${y}H255C300 ${y} 320 ${330 + k * 7} 419 ${330 + k * 7}"/>`;
   }).join("");
 
-  // The sentence that darkens as it is read
-  const say = $("say");
-  say.innerHTML = say.textContent.split(" ").map((w) => `<span>${w}</span>`).join(" ");
-  const words = [...say.children];
+  // Scattered facts fly into one list. Each has a place around the text, in shares of the area, and a row in the list.
+  const mess = $("mess"), area = mess.querySelector(".mess-area"), panel = $("panel"), rows = [...panel.querySelectorAll("li")], bits = [...mess.querySelectorAll(".bit")];
+  const places = { wide: [[-0.36, -0.06, -7], [-0.15, 0.2, 5], [0.1, 0.02, -4], [0.29, 0.25, 8], [0.38, -0.2, -6]], tall: [[-0.22, -0.3, -7], [0.24, -0.16, 6], [-0.2, 0.08, -4], [0.25, 0.2, 7], [-0.16, 0.36, 5]] };
+  const flow = (x) => x * x * (3 - 2 * x);
+  const gather = () => {
+    const box = mess.getBoundingClientRect(), p = still.matches ? 1 : Math.min(1, Math.max(0, -box.top / (box.height - innerHeight) * 1.12));
+    const w = area.clientWidth, h = area.clientHeight, small = innerWidth < 960, spots = small ? places.tall : places.wide;
+    bits.forEach((bit, i) => {
+      const k = flow(Math.min(1, Math.max(0, (p - 0.18 - i * 0.075) / 0.32))), [x, y, turn] = spots[i], row = rows[i].offsetTop + rows[i].offsetHeight / 2 - panel.offsetHeight / 2;
+      bit.style.transform = `translate(-50%,-50%) translate(${x * w * (1 - k)}px,${y * h * (1 - k) + row * k - Math.sin(k * Math.PI) * 60}px) rotate(${turn * (1 - k) + k * 6}deg) scale(${(small ? 0.72 : 1) * (1 - k * 0.8)})`;
+      bit.style.opacity = Math.min(1, (1 - k) * 5); rows[i].classList.toggle("on", k > 0.93);
+    });
+    const open = Math.min(1, Math.max(0, (p - 0.3) / 0.16)); panel.style.opacity = open; panel.style.transform = `translate(-50%,-50%) scale(${0.86 + 0.14 * flow(open)})`;
+    mess.classList.toggle("tidy", p > 0.56);
+  };
 
   // The 500 pumps walk through the factory. The 3D part is large, so it is only fetched when the reader comes near.
   const steps = [...$("steps").children], stage = $("stage"), hud = $("hud");
@@ -81,10 +92,9 @@
   const scrolled = () => {
     queued = 0;
     nav.classList.toggle("solid", scrollY > innerHeight * 0.6);
-    const box = say.getBoundingClientRect(), read = still.matches ? 1 : (innerHeight * 0.82 - box.top) / (box.height + innerHeight * 0.25);
-    words.forEach((w, i) => w.classList.toggle("on", i / words.length < read));
-    const box2 = $("steps").getBoundingClientRect(), each = box2.height / steps.length;
-    progress = Math.min(5, Math.max(0, (innerHeight / 2 - box2.top) / each - 0.5));
+    gather();
+    const walk = $("steps").getBoundingClientRect(), each = walk.height / steps.length;
+    progress = Math.min(5, Math.max(0, (innerHeight / 2 - walk.top) / each - 0.5));
     if (plant) plant.go(progress); else onStep(progress);
   };
   addEventListener("scroll", () => { queued ||= requestAnimationFrame(scrolled); }, { passive: true }); addEventListener("resize", scrolled); scrolled();

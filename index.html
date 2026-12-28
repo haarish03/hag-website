@@ -45,8 +45,27 @@
   </div>
 </section>
 
-<section class="say light">
-  <p id="say">Orders rarely run late because of one slow machine. They run late because the missing seal was in a spreadsheet, the failed lot was in a notebook, and the promise to the customer was in someone’s phone.</p>
+<section class="mess" id="mess">
+  <div class="mess-stage">
+    <div class="mess-text">
+      <h2 id="mess-a">Orders run late when the facts are scattered.</h2>
+      <h2 id="mess-b">HAG puts them in one place.</h2>
+    </div>
+    <div class="mess-area" aria-hidden="true">
+      <div class="panel" id="panel"><p><b>What needs attention</b><span>Sample data</span></p><ul>
+        <li style="--c:#12c98a"><i></i>Mechanical seals<b>120 missing</b></li>
+        <li style="--c:#ff2e93"><i></i>Failed lot<b>25 pumps blocked</b></li>
+        <li style="--c:#2f7bff"><i></i>Promised to the customer<b>7 January</b></li>
+        <li style="--c:#ffb31a"><i></i>Cutting machine<b>Full until 12 January</b></li>
+        <li style="--c:#ff7a18"><i></i>Castings<b>Arrive 2 January</b></li>
+      </ul></div>
+      <div class="bit sheet"><div><p>Stock_final_v7.xlsx</p><table><tr><td>Item</td><td>Need</td><td>Have</td></tr><tr><td>CAS-C1</td><td>120</td><td>140</td></tr><tr class="bad"><td>SEAL-32</td><td>120</td><td>0</td></tr><tr><td>MOT-10</td><td>60</td><td>50</td></tr></table></div></div>
+      <div class="bit book"><div><p>Test bench</p><p>Lot of 25 pumps</p><p><u>7 leak at 6 bar</u></p><p>tell someone!</p></div></div>
+      <div class="bit phone"><div><p>Customer</p><p>When do we get the pumps?</p><p>7 January, promise</p></div></div>
+      <div class="bit sticky"><div>Cutting machine full till 12 Jan</div></div>
+      <div class="bit slip"><div><p>Delivery note</p><p>Castings</p><b>2 Jan</b><i></i></div></div>
+    </div>
+  </div>
 </section>
 
 <section class="order dark" id="order">
