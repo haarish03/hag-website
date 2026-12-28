@@ -1,4 +1,4 @@
-// The hero: loose, hot strands on the left climb and settle into ordered, finished ones on the right, like the crossbar of the HAG mark.
+// The hero: loose strands on the left climb and settle into ordered ones on the right, like the ribbon of the HAG logo, in its colours.
 {
   const hero = document.getElementById("top"), canvas = document.getElementById("flow"), holder = document.getElementById("stations");
   const still = matchMedia("(prefers-reduced-motion:reduce)");
@@ -11,7 +11,7 @@
     Order: "M6 3h9l4 4v14H6zM9 12h7M9 16h7", Plan: "M4 6h9M8 12h11M5 18h8", Buy: "M4 5h2l2 11h10l2-8H7M10 20h.01M16 20h.01",
     Make: "M4 20V10l5 3V10l5 3V5h5v15z", Inspect: "M5 12l4.5 4.5L19 7", Dispatch: "M3 7h11v9H3zM14 10h4l3 3v3h-7M7 19h.01M17 19h.01",
   };
-  const colours = ["#ff8a55", "#ffa87c", "#ffc9a6", "#d9ecd9", "#8fe3c6", "#2fd0a0"];
+  const colours = ["#ff6db0", "#d48bff", "#a894ff", "#7fb0ff", "#58c8ff", "#3fe0ae"];
   const chips = Object.entries(icons).map(([name, d], i) => {
     const s = document.createElement("span");
     s.style.setProperty("--c", colours[i]);
@@ -31,7 +31,8 @@
     uniform float time, tall, calm;
     vec2 mid(float t){ return tall>.5 ? vec2(-1.25+2.5*t, -.9+.62*smoothstep(.3,.78,t)) : vec2(-1.15+2.3*t, -.74+1.12*smoothstep(.36,.82,t)); }
     float h(float n){ return fract(sin(n*127.1)*43758.5453); }
-    vec3 heat(float t){ vec3 a=vec3(1.,.30,.08), b=vec3(1.,.84,.68), c=vec3(.10,.82,.60); return t<.52 ? mix(a,b,smoothstep(.05,.52,t)) : mix(b,c,smoothstep(.52,.86,t)); }
+    vec3 heat(float t){ vec3 a=vec3(1.,.42,.06), b=vec3(1.,.16,.52), c=vec3(.52,.27,1.), d=vec3(.16,.50,1.), e=vec3(.06,.84,.60);
+      return t<.3 ? mix(a,b,smoothstep(.04,.3,t)) : t<.52 ? mix(b,c,smoothstep(.3,.52,t)) : t<.72 ? mix(c,d,smoothstep(.52,.72,t)) : mix(d,e,smoothstep(.72,.93,t)); }
     // k: strand 0..1. Loose at the start, evenly spaced at the end.
     vec2 strand(float k, float t, out float depth){
       float s = h(k*91.7+3.), order = clamp(smoothstep(.28,.8,t)+calm,0.,1.), a = time*.16;

@@ -1,0 +1,13 @@
+{
+  "name": "hag-website",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node serve.mjs",
+    "build": "esbuild src/factory.js --bundle --minify --format=esm --target=es2022 --legal-comments=eof --outfile=factory.js"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.0",
+    "three": "0.187.0"
+  }
+}

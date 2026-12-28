@@ -1,6 +1,6 @@
 # HAG website
 
-The public website of HAG Manufacturing OS. Plain HTML, CSS and JavaScript: nothing to install or build.
+The public website of HAG Next Solutions and its product, HAG Manufacturing OS. Plain HTML, CSS and JavaScript. Nothing has to be installed or built to show or publish it. Only a change to the 3D factory needs one command, below.
 
 ## See it on this computer
 
@@ -22,7 +22,8 @@ Every path is relative, so the folder works on any static host, at the top of a 
 |---|---|
 | `index.html`, `styles.css` | Page and styles |
 | `flow.js` | The moving strands in the hero (WebGL, with `images/hero.webp` where it is not available) |
-| `main.js` | Navigation, the 500 pumps, product screens, form |
+| `src/factory.js` | The 3D factory that the 500 pumps go through. After a change, run `npm ci && npm run build`, which writes `factory.js` with three.js inside |
+| `main.js` | Navigation, the steps and counters of the factory, product screens, form |
 | `brand/` | The logo as SVG and PNG. `node brand/build.mjs` writes the SVG files |
 | `images/` | Screens of the real product with its sample data. Take them again when the product changes |
 | `fonts/` | Archivo and Hanken Grotesk, under the SIL Open Font License |
