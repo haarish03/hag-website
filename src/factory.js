@@ -1,4 +1,4 @@
-// The factory that the 500 pumps go through. Bundled with three.js into ../factory.js; the README says how.
+// The factory that the 500 items go through. Bundled with three.js into ../factory.js; the README says how.
 import {
   AmbientLight, BoxGeometry, CanvasTexture, CapsuleGeometry, Color, ConeGeometry, CylinderGeometry, DirectionalLight, DoubleSide, ExtrudeGeometry, Group, HemisphereLight,
   InstancedMesh, Mesh, MeshBasicMaterial, MeshStandardMaterial, Object3D, OrthographicCamera, PCFShadowMap, PlaneGeometry, Scene, ShadowMaterial, Shape, SphereGeometry, Sprite,
@@ -96,8 +96,8 @@ export function build({ canvas, stage, still, onStep }) {
   const screen = new Mesh(new PlaneGeometry(8.9, 5.9), new MeshBasicMaterial({ map: picture(1068, 708, (g, w, h) => {
     round(g, 0, 0, w, h, 0, "#fff"); round(g, 0, 0, w, 130, 0, C.orange);
     g.fillStyle = "#fff"; g.font = "600 58px Archivo, sans-serif"; g.textBaseline = "middle"; g.fillText("New sales order", 48, 68);
-    g.fillStyle = C.ink; g.font = "600 128px Archivo, sans-serif"; g.fillText("500 pumps", 44, 262);
-    g.font = "500 46px 'Hanken Grotesk', sans-serif"; g.fillStyle = "#4a586e"; g.fillText("Dewatering pump, for a water company", 48, 372);
+    g.fillStyle = C.ink; g.font = "600 128px Archivo, sans-serif"; g.fillText("500 items", 44, 262);
+    g.font = "500 46px 'Hanken Grotesk', sans-serif"; g.fillStyle = "#4a586e"; g.fillText("Due on 1 February", 48, 372);
     round(g, 48, 446, 972, 6, 3, "#e3e9f3"); g.fillStyle = "#4a586e"; g.fillText("Order value", 48, 540); g.fillStyle = C.ink; g.font = "600 74px Archivo, sans-serif"; g.textAlign = "right"; g.fillText("₹15,75,000", 1020, 540);
     ["#ff7a18", "#ff2e93", "#7b3dff", "#2f7bff", "#12c98a"].forEach((c, i) => round(g, 48 + i * 196, 630, 188, 18, 9, c));
   }) }));
@@ -107,7 +107,7 @@ export function build({ canvas, stage, still, onStep }) {
   person(0.4, 3.4, C.pink, Math.PI); person(-4.4, 1.2, C.violet, 0.9);
   tube(0.55, 0.8, C.pink, [5.2, 0.9, -1.4]); add(new ConeGeometry(0.9, 2.2, 7), C.green, [5.2, 2.3, -1.4]); add(new ConeGeometry(0.65, 1.7, 7), "#2fdba3", [5.2, 3.3, -1.4]);
 
-  // 2 Store: exactly 120 finished pumps in crates
+  // 2 Store: exactly 120 finished items in crates
   slab(17, 13, C.white, 17, -0.4);
   const crate = new BoxGeometry(0.92, 0.82, 0.92);
   const stock = new InstancedMesh(crate, paint(C.white), 120); stock.castShadow = stock.receiveShadow = true; scene.add(stock);
@@ -131,14 +131,14 @@ export function build({ canvas, stage, still, onStep }) {
   for (let x = BELT.from + 1.5; x < BELT.to; x += 5) for (const z of [-0.95, 0.95]) box(0.3, 1.4, 0.3, C.steel, [x, 0.7, z]);
   const slats = new InstancedMesh(new BoxGeometry(0.1, 0.04, 2.1), paint("#33415f"), 50); slats.receiveShadow = true; scene.add(slats);
 
-  // Pumps on the belt: casting, then motor and cap, then a crate
+  // Items on the belt: casting, then motor and cap, then a crate
   const COUNT = 15, GAP = length / COUNT;
   const parts = [
     [new BoxGeometry(1.5, 0.22, 1.1), [0, 0.11, 0]], [new CylinderGeometry(0.56, 0.56, 0.62, 24).rotateX(Math.PI / 2), [-0.32, 0.72, 0]], [new CylinderGeometry(0.2, 0.2, 0.62, 16), [-0.32, 1.38, 0]],
     [new CylinderGeometry(0.4, 0.4, 1.02, 20).rotateZ(Math.PI / 2), [0.42, 0.72, 0]], [new CylinderGeometry(0.44, 0.44, 0.16, 20).rotateZ(Math.PI / 2), [0.98, 0.72, 0]], [new BoxGeometry(1.7, 1.5, 1.5), [0, 0.75, 0]],
   ].map(([geometry, at]) => { const m = new InstancedMesh(geometry.translate(...at), paint(C.white, { roughness: 0.4 }), COUNT); m.castShadow = m.receiveShadow = true; m.frustumCulled = false; for (let i = 0; i < COUNT; i++) m.setColorAt(i, new Color(C.orange)); scene.add(m); return m; });
 
-  // 3 Assembly and pressure test
+  // 3 Assembly and test
   slab(25, 13, C.white, 39, 0);
   const robots = [[ASSEMBLE - 2.6, -3.4, C.orange, 0], [ASSEMBLE + 2.4, -3.4, C.pink, 1.9], [ASSEMBLE, 3.6, C.violet, 3.4]].map(([x, z, color, k]) => {
     const g = group(x, 0.5, z); tube(1.05, 0.5, C.ink, [0, 0.25, 0], g); const turn = group(0, 0.5, 0, g); tube(0.72, 1, color, [0, 0.5, 0], turn, {}, 0.6);
@@ -158,7 +158,7 @@ export function build({ canvas, stage, still, onStep }) {
   const bubbles = Array.from({ length: 9 }, (_, i) => add(new SphereGeometry(0.1 + (i % 3) * 0.05, 10, 8), C.white, [0, 0, 0]));
   const dial = group(TEST + 3.4, 3.9, -2.6); const face = tube(1.15, 0.3, C.white, [0, 0, 0], dial); face.rotation.x = Math.PI / 2; const rim = add(new TorusGeometry(1.15, 0.16, 12, 36), C.ink, [0, 0, 0.12], dial); rim.castShadow = false;
   const needle = group(0, 0, 0.24, dial); box(0.12, 0.85, 0.06, C.red, [0, 0.36, 0], needle); box(0.25, 3.1, 0.25, C.steel, [TEST + 3.4, 1.7, -2.7]);
-  label("Pressure test", C.blue, TEST, 7.9, 0); person(TEST - 1.6, 4, C.cyan, Math.PI);
+  label("Test", C.blue, TEST, 7.9, 0); person(TEST - 1.6, 4, C.cyan, Math.PI);
 
   // 4 Inspection
   slab(13, 13, C.white, 57.5, 0);

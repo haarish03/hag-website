@@ -22,7 +22,7 @@ Every path is relative, so the folder works on any static host, at the top of a 
 |---|---|
 | `index.html`, `styles.css` | Page and styles |
 | `flow.js` | The moving strands in the hero (WebGL, with `images/hero.webp` where it is not available) |
-| `src/factory.js` | The 3D factory that the 500 pumps go through. After a change, run `npm ci && npm run build`, which writes `factory.js` with three.js inside |
+| `src/factory.js` | The 3D factory that the 500 items go through. After a change, run `npm ci && npm run build`, which writes `factory.js` with three.js inside |
 | `main.js` | Navigation, the steps and counters of the factory, product screens, form |
 | `brand/` | The logo as SVG and PNG. `node brand/build.mjs` writes the SVG files |
 | `images/` | Screens of the real product with its sample data. Take them again when the product changes |

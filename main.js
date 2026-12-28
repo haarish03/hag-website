@@ -27,7 +27,7 @@
     ["overview", "Late orders, shortages, overloaded machines and failed lots. Each number opens the records it counts."],
     ["outlook", "Every order that will miss its date, how late it will be and what it is waiting for."],
     ["schedule", "What runs on each machine and when. No machine is booked for two jobs at once."],
-    ["profit", "What the pump order sold for, what it cost and the entries that make up the cost."],
+    ["profit", "What the order sold for, what it cost and the entries that make up the cost."],
   ];
   const tabs = [...document.querySelectorAll("[role=tab]")], shot = $("shot");
   const show = (i, focus) => {
@@ -65,7 +65,7 @@
     mess.classList.toggle("tidy", p > 0.56);
   };
 
-  // The 500 pumps walk through the factory. The 3D part is large, so it is only fetched when the reader comes near.
+  // The 500 items go through the factory. The 3D part is large, so it is only fetched when the reader comes near.
   const steps = [...$("steps").children], stage = $("stage"), hud = $("hud");
   const ramp = (a, b, x) => Math.min(1, Math.max(0, (x - a) / (b - a)));
   const counters = [["Ordered", () => 500, ""], ["In stock", (p) => 120 * ramp(0.5, 1, p)], ["Made", (p) => 380 * ramp(1.4, 1.95, p)], ["Passed", (p) => 380 * ramp(2.4, 2.95, p)],
